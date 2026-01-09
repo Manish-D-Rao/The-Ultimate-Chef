@@ -1,0 +1,145 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: inter;
+}
+
+html,
+body {
+  height: 100%;
+  width: 100%;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 1.3rem;
+  font-weight: 400;
+  height: 60px;
+  box-shadow: 0px 1px 3px 0px rgba(0, 0, 0, 0.1),
+    0px 1px 2px 0px rgba(0, 0, 0, 0.1);
+  background-color: #f9f9f9;
+}
+
+.app-logo {
+  height: 50px;
+  border-radius: 50%;
+}
+
+#form-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 50px 0 30px 0;
+  gap: 20px;
+  flex-grow: 1;
+}
+
+.ingredients-list {
+  margin-top: 10px;
+  line-height: 1.8rem;
+}
+
+.ingredient {
+  max-width: 400px;
+  min-width: 100px;
+  flex-grow: 1;
+  height: 40px;
+  border: 2px solid black;
+  border-radius: 5px;
+  padding-left: 10px;
+}
+
+.add-ingredient {
+  color: rgb(247, 247, 247);
+  background-color: black;
+  border: none;
+  height: 40px;
+  border: 2px solid black;
+  border-radius: 5px;
+  width: 170px;
+}
+
+.main-list {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.get-recipe-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-radius: 8px;
+  background: #f0efeb;
+  padding: 10px 28px;
+  width: 550px;
+}
+
+.get-recipe-container h3 {
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 24px;
+}
+
+.get-recipe-container p {
+  color: #6b7280;
+  font-size: 0.875rem;
+  line-height: 20px;
+}
+
+.left-get-recipe-container {
+  height: 80px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+}
+
+.get-recipe-container button {
+  border: none;
+  border-radius: 6px;
+  background: #d17557;
+  box-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 0.05);
+  color: #fafaf8;
+  padding: 9px 17px;
+  font-family: Inter, sans-serif;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.main-list > section {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.chef-recommendation > article {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.chef-recommendation {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: 50px;
+}
+
+.recipe {
+  padding: 0 5rem 2rem 5rem;
+}
+
+.recipe > ul,
+ol > li {
+  margin-left: 3rem;
+}
+
+.recipe > * {
+  line-height: 1.8rem;
+}
