@@ -1,16 +1,24 @@
-import { useState } from "react";
-import Recipie from "./Recipie";
+import { useState, useRef, useEffect } from "react";
+import Recipe from "./Recipe";
 import IngredientsList from "./IngredientsList";
 import { getRecipeFromMistral } from "../ai";
 
 function Enter() {
-  const [ing, setIng] = useState(["oregano", "pasta", "paneer", "chicken"]);
+  const [ing, setIng] = useState([]);
 
-  const [recipe, setRecipie] = useState(false);
+  const [recipe, setRecipe] = useState("");
 
-  async function GetRecipie() {
-    const generatedRecipie = await getRecipeFromMistral(ing);
-    setRecipie(generatedRecipie);
+  const recipeSection = useRef(null);
+
+  useEffect(() => {
+    if (recipe != "" && recipeSection !== null) {
+      recipeSection.current.scrollIntoView({ behavior: "smooth" });
+    }
+  }, [recipe]);
+
+  async function GetRecipe() {
+    const generatedRecipe = await getRecipeFromMistral(ing);
+    setRecipe(generatedRecipe);
   }
 
   function AddIngredient(formData) {
@@ -31,9 +39,15 @@ function Enter() {
         <button className="add-ingredient">+ Add ingredient</button>
       </form>
 
-      {ing.length > 0 && <IngredientsList GetRecipie={GetRecipie} ing={ing} />}
+      {ing.length > 0 && (
+        <IngredientsList
+          RecipeRef={recipeSection}
+          onGetRecipe={GetRecipe}
+          ing={ing}
+        />
+      )}
 
-      {recipe && <Recipie recipe={recipe} />}
+      {recipe && <Recipe recipe={recipe} />}
     </main>
   );
 }

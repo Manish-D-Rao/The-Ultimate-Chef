@@ -1,6 +1,6 @@
 export default function IngredientsList(props) {
-  const ingredientsListItems = props.ing.map((ingredient) => (
-    <li key={ingredient}>{ingredient}</li>
+  const ingredientsListItems = props.ing.map((ingredient, index) => (
+    <li key={index}>{ingredient}</li>
   ));
 
   return (
@@ -15,11 +15,11 @@ export default function IngredientsList(props) {
 
         {props.ing.length >= 4 && (
           <div className="get-recipe-container">
-            <div className="left-get-recipe-container">
+            <div ref={props.RecipeRef} className="left-get-recipe-container">
               <h3>Ready for a recipe?</h3>
               <p>Generate a recipe from your list of ingredients.</p>
             </div>
-            <button onClick={props.GetRecipie}>Get a recipe</button>
+            <button onClick={props.onGetRecipe}>Get a recipe</button>
           </div>
         )}
       </section>
